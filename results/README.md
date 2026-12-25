@@ -1,9 +1,6 @@
 # Results
 
-Files produced by `src/firecast_fp_sml.ipynb` and used in the paper. Copy them from `fp_sml_outputs.zip`
-(`/kaggle/working/SML/FP/data/`) after each run.
-
-## results/paper/ (MODE = "paper")
+Files produced by `src/firecast_fp_sml.ipynb` and used in the paper, from `fp_sml_outputs.zip`
 
 | File | Paper |
 |---|---|
