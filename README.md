@@ -48,13 +48,14 @@ predictions.
 This path trains no model. It restores the saved predictions and rebuilds every result table and figure.
 
 1. Open [kaggle.com/code](https://www.kaggle.com/code) → **New Notebook** → **File → Import Notebook** → upload
-   `src/firecast_fp_sml.ipynb`. The original code with an output can be accessed in https://www.kaggle.com/code/tmjessica/fp-sml-en
-2. In the right panel set **Accelerator: None** (or GPU T4 x2) and **Internet: On**.
-3. **Add Input** → add these three Kaggle datasets:
+   `src/firecast_fp_sml.ipynb`.
+   The original code with an output can also be accessed in https://www.kaggle.com/code/tmjessica/fp-sml-en
+3. In the right panel set **Accelerator: None** (or GPU T4 x2) and **Internet: On**.
+4. **Add Input** → add these three Kaggle datasets:
    - `dataset-fire-forecast`: grid, ERA5, Sentinel-2 statistics, VIIRS, RGB GeoTIFFs
    - `firecast-embeddings`: `embeddings_npz.zip`
    - `firecast-outputs`: saved outputs (`predictions/`, `predictions_B/`, `predictions_ext/`, `dataset_final.csv`, `emb_final.npy`)
-4. Leave the **SWITCHES** cell (Section 0) at its defaults (`configs/paper.yaml`):
+5. Leave the **SWITCHES** cell (Section 0) at its defaults (`configs/paper.yaml`):
 
    ```python
    RUN_ERA5_DOWNLOAD = False
@@ -64,9 +65,9 @@ This path trains no model. It restores the saved predictions and rebuilds every 
    MODE = "paper"
    ```
 
-5. Click **Run All**. This writes Tables V–VIII and Figs. 2–6.
-6. Download `/kaggle/working/fp_sml_outputs.zip` (link under the last cell) and copy its contents to `results/paper/`.
-7. Set `MODE = "ext"` (`configs/ext.yaml`), click **Run All** again, and copy the outputs to `results/ext/`.
+6. Click **Run All**. This writes Tables V–VIII and Figs. 2–6.
+7. Download `/kaggle/working/fp_sml_outputs.zip` (link under the last cell) and copy its contents to `results/paper/`.
+8. Set `MODE = "ext"` (`configs/ext.yaml`), click **Run All** again, and copy the outputs to `results/ext/`.
    This writes Table IX and Fig. 7.
 
 Section 8-0 copies all saved `pred_*.csv` files from Input. Section 8d then skips every model whose predictions match
