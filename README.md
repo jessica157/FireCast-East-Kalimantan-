@@ -48,7 +48,7 @@ predictions.
 This path trains no model. It restores the saved predictions and rebuilds every result table and figure.
 
 1. Open [kaggle.com/code](https://www.kaggle.com/code) → **New Notebook** → **File → Import Notebook** → upload
-   `src/firecast_fp_sml.ipynb`. The original code with and output can be accesed in https://www.kaggle.com/code/tmjessica/fp-sml-en
+   `src/firecast_fp_sml.ipynb`. The original code with an output can be accessed in https://www.kaggle.com/code/tmjessica/fp-sml-en
 2. In the right panel set **Accelerator: None** (or GPU T4 x2) and **Internet: On**.
 3. **Add Input** → add these three Kaggle datasets:
    - `dataset-fire-forecast`: grid, ERA5, Sentinel-2 statistics, VIIRS, RGB GeoTIFFs
