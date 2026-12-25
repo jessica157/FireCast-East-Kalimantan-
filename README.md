@@ -110,9 +110,15 @@ repository.** `.gitignore` already excludes `.cdsapirc`, `.env`, and `kaggle.jso
 
 Kaggle datasets used by the notebook:
 
-- `dataset-fire-forecast`: https://www.kaggle.com/datasets/<kaggle-username>/dataset-fire-forecast
-- `firecast-embeddings`: https://www.kaggle.com/datasets/<kaggle-username>/firecast-embeddings
-- `firecast-outputs`: https://www.kaggle.com/datasets/<kaggle-username>/firecast-outputs
+- `Dataset_Fire_Forecast`: https://www.kaggle.com/datasets/tmjessica/dataset-fire-forecast
+- `SENTINEL2_RGB_Datasets` : https://www.kaggle.com/datasets/tmjessica/sentinel2-rgb-datasets
+
+The data in the datasets obtained from :
+"
+VIIRS : https://firms.modaps.eosdis.nasa.gov/download/
+ERA5 : https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download 
+Sentinel2 : https://developers.google.com/earth-engine/datasets/catalog/sentinel-2 
+"
 
 ## Environment
 
