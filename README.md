@@ -27,7 +27,7 @@ fp-sml-firecast/
 ├── requirements.txt            # pinned package versions
 ├── .gitignore                  # keeps secrets, large data and checkpoints out of the repo
 ├── src/
-│   └── FireCast code.ipynb   # the whole pipeline (Sections 0–13)
+│   └── FireCast code.ipynb     # the whole pipeline (Sections 0–13)
 ├── configs/
 │   ├── paper.yaml              # switches and hyperparameters of the main design
 │   └── ext.yaml                # switches of the post-hoc extension
