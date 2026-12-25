@@ -166,9 +166,9 @@ After Run All (with the switches given), each paper item is written to `/kaggle/
 | Table VI (block bootstrap) | `paper` | `results_bootstrap_M1.csv` |
 | Table VII (precision and recall per level) | `paper` | printed in Section 10, per seed (the paper averages three seeds) |
 | Table VIII (scenario A vs B) | `paper` | `results_scenario_AB.csv` |
-| Table IX (post-hoc extension) | `ext` | `results_table_IV.csv` |
+| Table IX (post-hoc extension) | `ext` | `results_table_performance.csv` |
 | Fig. 2, 3, 4 | `paper` | `figures/F2_hotspot_weekly.png`, `figures/F5_era5_fire.png`, `figures/F9_confusion.png` |
-| Fig. 5 (cloud bins) | `paper` | `figures/F8_cloud_bins.png`, `results_table_V.csv`, `results_bootstrap_bins.csv` |
+| Fig. 5 (cloud bins) | `paper` | `figures/F8_cloud_bins.png`, `results_table_cloud.csv`, `results_bootstrap_bins.csv` |
 | Fig. 6 | `paper` | `figures/F11_test_timeseries.png` |
 | Fig. 7 | `ext` (needs `predictions/` and `predictions_ext/`) | `figures/F11b_test_timeseries.png` |
 
