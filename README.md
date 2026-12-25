@@ -13,10 +13,10 @@ Data split: train 2022–2024, validation 2025, test January–November 2026.
 
 | Member | Role |
 |---|---|
-| R. D. Anggari | [ISI TUGAS] |
-| Jessica | [ISI TUGAS] |
-| L. K. Devi | [ISI TUGAS] |
-| D. D. Rusli | [ISI TUGAS] |
+| R. D. Anggari | initial research idea, assisted with acquiring the ERA5 data, and contributed to writing the manuscript. |
+| Jessica | developed the base implementation and contributed to writing the manuscript. |
+| L. K. Devi | assisted with debugging and refactoring the code and contributed to writing the manuscript. |
+| D. D. Rusli | reviewed the overall code, contributed to writing the manuscript, and was responsible for verifying the references and organizing the citation numbering. |
 
 ## Repository structure
 
@@ -48,7 +48,7 @@ predictions.
 This path trains no model. It restores the saved predictions and rebuilds every result table and figure.
 
 1. Open [kaggle.com/code](https://www.kaggle.com/code) → **New Notebook** → **File → Import Notebook** → upload
-   `src/firecast_fp_sml.ipynb`.
+   `src/firecast_fp_sml.ipynb`. The original code with and output can be accesed in https://www.kaggle.com/code/tmjessica/fp-sml-en
 2. In the right panel set **Accelerator: None** (or GPU T4 x2) and **Internet: On**.
 3. **Add Input** → add these three Kaggle datasets:
    - `dataset-fire-forecast`: grid, ERA5, Sentinel-2 statistics, VIIRS, RGB GeoTIFFs
@@ -152,9 +152,8 @@ After Run All (with the switches given), each paper item is written to `/kaggle/
 |---|---|---|
 | Table II (samples per level) | `paper` | printed in Section 8 |
 | Table IV (descriptive statistics) | `paper` | printed in Sections 3 and 7 |
-| Table V (test performance) | `paper` | `results_table_IV.csv` |
+| Table V (test performance) | `paper` | `results_table_performance.csv` |
 | Table VI (block bootstrap) | `paper` | `results_bootstrap_M1.csv` |
-| Fig. 5 (cloud bins) | `paper` | `figures/F8_cloud_bins.png`, `results_table_V.csv`, `results_bootstrap_bins.csv` |
 | Table VII (precision and recall per level) | `paper` | printed in Section 10, per seed (the paper averages three seeds) |
 | Table VIII (scenario A vs B) | `paper` | `results_scenario_AB.csv` |
 | Table IX (post-hoc extension) | `ext` | `results_table_IV.csv` |
