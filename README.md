@@ -118,13 +118,9 @@ Kaggle datasets used by the notebook:
   Since the file is very large (about 3–4 GB) it’s easier to upload it and turn it into a dataset on Kaggle. 
 
 The data in the datasets obtained from :
-"
-VIIRS : https://firms.modaps.eosdis.nasa.gov/download/
-
-ERA5 : https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download 
-
-Sentinel2 : https://developers.google.com/earth-engine/datasets/catalog/sentinel-2 
-"
+- VIIRS : https://firms.modaps.eosdis.nasa.gov/download/
+- ERA5 : https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download
+- Sentinel2 : https://developers.google.com/earth-engine/datasets/catalog/sentinel-2 
 
 ## Environment
 
