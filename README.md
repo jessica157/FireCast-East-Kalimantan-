@@ -13,10 +13,10 @@ Data split: train 2022–2024, validation 2025, test January–November 2026.
 
 | Member | Role |
 |---|---|
-| R. D. Anggari | [ISI TUGAS] |
-| Jessica | [ISI TUGAS] |
-| L. K. Devi | [ISI TUGAS] |
-| D. D. Rusli | [ISI TUGAS] |
+| R. D. Anggari | initial research idea, assisted with acquiring the ERA5 data, and contributed to writing the manuscript. |
+| Jessica | developed the base implementation and contributed to writing the manuscript. |
+| L. K. Devi | assisted with debugging and refactoring the code and contributed to writing the manuscript. |
+| D. D. Rusli | reviewed the overall code, contributed to writing the manuscript, and was responsible for verifying the references and organizing the citation numbering. |
 
 ## Repository structure
 
@@ -27,7 +27,7 @@ fp-sml-firecast/
 ├── requirements.txt            # pinned package versions
 ├── .gitignore                  # keeps secrets, large data and checkpoints out of the repo
 ├── src/
-│   └── firecast_fp_sml.ipynb   # the whole pipeline (Sections 0–13)
+│   └── FireCast code.ipynb   # the whole pipeline (Sections 0–13)
 ├── configs/
 │   ├── paper.yaml              # switches and hyperparameters of the main design
 │   └── ext.yaml                # switches of the post-hoc extension
@@ -49,12 +49,13 @@ This path trains no model. It restores the saved predictions and rebuilds every 
 
 1. Open [kaggle.com/code](https://www.kaggle.com/code) → **New Notebook** → **File → Import Notebook** → upload
    `src/firecast_fp_sml.ipynb`.
-2. In the right panel set **Accelerator: None** (or GPU T4 x2) and **Internet: On**.
-3. **Add Input** → add these three Kaggle datasets:
+   The original code with an output can also be accessed in https://www.kaggle.com/code/tmjessica/fp-sml-en
+3. In the right panel set **Accelerator: None** (or GPU T4 x2) and **Internet: On**.
+4. **Add Input** → add these three Kaggle datasets:
    - `dataset-fire-forecast`: grid, ERA5, Sentinel-2 statistics, VIIRS, RGB GeoTIFFs
    - `firecast-embeddings`: `embeddings_npz.zip`
    - `firecast-outputs`: saved outputs (`predictions/`, `predictions_B/`, `predictions_ext/`, `dataset_final.csv`, `emb_final.npy`)
-4. Leave the **SWITCHES** cell (Section 0) at its defaults (`configs/paper.yaml`):
+5. Leave the **SWITCHES** cell (Section 0) at its defaults (`configs/paper.yaml`):
 
    ```python
    RUN_ERA5_DOWNLOAD = False
@@ -64,9 +65,9 @@ This path trains no model. It restores the saved predictions and rebuilds every 
    MODE = "paper"
    ```
 
-5. Click **Run All**. This writes Tables V–VIII and Figs. 2–6.
-6. Download `/kaggle/working/fp_sml_outputs.zip` (link under the last cell) and copy its contents to `results/paper/`.
-7. Set `MODE = "ext"` (`configs/ext.yaml`), click **Run All** again, and copy the outputs to `results/ext/`.
+6. Click **Run All**. This writes Tables V–VIII and Figs. 2–6.
+7. Download `/kaggle/working/fp_sml_outputs.zip` (link under the last cell) and copy its contents to `results/paper/`.
+8. Set `MODE = "ext"` (`configs/ext.yaml`), click **Run All** again, and copy the outputs to `results/ext/`.
    This writes Table IX and Fig. 7.
 
 Section 8-0 copies all saved `pred_*.csv` files from Input. Section 8d then skips every model whose predictions match
@@ -110,14 +111,23 @@ repository.** `.gitignore` already excludes `.cdsapirc`, `.env`, and `kaggle.jso
 
 Kaggle datasets used by the notebook:
 
-- `dataset-fire-forecast`: https://www.kaggle.com/datasets/<kaggle-username>/dataset-fire-forecast
-- `firecast-embeddings`: https://www.kaggle.com/datasets/<kaggle-username>/firecast-embeddings
-- `firecast-outputs`: https://www.kaggle.com/datasets/<kaggle-username>/firecast-outputs
+- `Dataset_Fire_Forecast`: https://www.kaggle.com/datasets/tmjessica/dataset-fire-forecast
+  This dataset stored in https://github.com/jessica157/firecast-east-kalimantan/tree/main and used as the main input for the dataset.
+  Use this data so you don't have to download it from scratch and to speed up the training process (the training log also stored here)
+- `SENTINEL2_RGB_Datasets` : https://www.kaggle.com/datasets/tmjessica/sentinel2-rgb-datasets
+  Since the file is very large (about 3–4 GB) it’s easier to upload it and turn it into a dataset on Kaggle. 
+
+The data in the datasets obtained from :
+"
+VIIRS : https://firms.modaps.eosdis.nasa.gov/download/
+ERA5 : https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download 
+Sentinel2 : https://developers.google.com/earth-engine/datasets/catalog/sentinel-2 
+"
 
 ## Environment
 
 Tested on a Kaggle notebook: Python 3.13, PyTorch 2.11.0 (CUDA 13.0), 2× Tesla T4, 4 vCPUs, 31 GB RAM.
-The notebook writes the exact hardware and software versions to `env_info.json` (Section 8a-env).
+The notebook writes the exact hardware and software versions to `env_info.json` (Section 8a-env). -> env_info stored in the results
 `requirements.txt` lists the pinned versions recorded there.
 
 To pin every package in your own session, run this in a Kaggle cell:
@@ -152,13 +162,13 @@ After Run All (with the switches given), each paper item is written to `/kaggle/
 |---|---|---|
 | Table II (samples per level) | `paper` | printed in Section 8 |
 | Table IV (descriptive statistics) | `paper` | printed in Sections 3 and 7 |
-| Table V (test performance) | `paper` | `results_table_IV.csv` |
+| Table V (test performance) | `paper` | `results_table_performance.csv` |
 | Table VI (block bootstrap) | `paper` | `results_bootstrap_M1.csv` |
-| Fig. 5 (cloud bins) | `paper` | `figures/F8_cloud_bins.png`, `results_table_V.csv`, `results_bootstrap_bins.csv` |
 | Table VII (precision and recall per level) | `paper` | printed in Section 10, per seed (the paper averages three seeds) |
 | Table VIII (scenario A vs B) | `paper` | `results_scenario_AB.csv` |
 | Table IX (post-hoc extension) | `ext` | `results_table_IV.csv` |
 | Fig. 2, 3, 4 | `paper` | `figures/F2_hotspot_weekly.png`, `figures/F5_era5_fire.png`, `figures/F9_confusion.png` |
+| Fig. 5 (cloud bins) | `paper` | `figures/F8_cloud_bins.png`, `results_table_V.csv`, `results_bootstrap_bins.csv` |
 | Fig. 6 | `paper` | `figures/F11_test_timeseries.png` |
 | Fig. 7 | `ext` (needs `predictions/` and `predictions_ext/`) | `figures/F11b_test_timeseries.png` |
 
