@@ -111,7 +111,10 @@ repository.** `.gitignore` already excludes `.cdsapirc`, `.env`, and `kaggle.jso
 Kaggle datasets used by the notebook:
 
 - `Dataset_Fire_Forecast`: https://www.kaggle.com/datasets/tmjessica/dataset-fire-forecast
+  This dataset stored in https://github.com/jessica157/firecast-east-kalimantan/tree/main and used as the main input for the dataset.
+  Use this data so you don't have to download it from scratch and to speed up the training process (the training log also stored here)
 - `SENTINEL2_RGB_Datasets` : https://www.kaggle.com/datasets/tmjessica/sentinel2-rgb-datasets
+  Since the file is very large (about 3–4 GB) it’s easier to upload it and turn it into a dataset on Kaggle. 
 
 The data in the datasets obtained from :
 "
@@ -123,7 +126,7 @@ Sentinel2 : https://developers.google.com/earth-engine/datasets/catalog/sentinel
 ## Environment
 
 Tested on a Kaggle notebook: Python 3.13, PyTorch 2.11.0 (CUDA 13.0), 2× Tesla T4, 4 vCPUs, 31 GB RAM.
-The notebook writes the exact hardware and software versions to `env_info.json` (Section 8a-env).
+The notebook writes the exact hardware and software versions to `env_info.json` (Section 8a-env). -> env_info stored in the results
 `requirements.txt` lists the pinned versions recorded there.
 
 To pin every package in your own session, run this in a Kaggle cell:
