@@ -1,0 +1,36 @@
+# Main design (paper Sections III-IV, Tables V-VIII, Figs. 2-6).
+# These are the values of the SWITCHES cell (notebook Section 0) and of the training constants (Section 8).
+# The notebook does not read this file: copy the switches into the SWITCHES cell if you changed them.
+switches:
+  RUN_ERA5_DOWNLOAD: false   # true only to re-download ERA5 (needs Kaggle secret CDS_KEY)
+  RUN_GEE: false             # true only to re-export Sentinel-2 (needs Kaggle secret PROJECT_ID)
+  EXTRACT_EMB: "auto"        # extract RemoteCLIP embeddings only for weeks without one
+  USE_SAVED_PRED: true       # reuse predictions from Kaggle Input; models with matching predictions are skipped
+  MODE: "paper"
+  SELECT_BY: "loss"          # checkpoint with the lowest validation loss
+  TUNE_TAU: false            # CORN/CORAL threshold fixed at 0.5 (Eq. 8)
+  FIRE_HISTORY: false        # z = [w*e, s, m, l] (Eq. 5)
+  RUN_TAG: ""                # predictions/ folder
+  RUN_B3: true               # climatology baseline
+  RUN_B4: false              # gradient boosting, not reported in the paper
+  USE_L: true                # current level as input (A6 removes it)
+  RUN_SCENARIO_B: true       # Section 11, Table VIII
+data:
+  grid: "0.25 deg, 164 cells, East Kalimantan"
+  train_targets: "2022-2024"
+  validation_targets: "2025"
+  test_targets: "2026-01-04 to 2026-11-29"
+  level_thresholds: "quartiles of positive training targets, q = (1, 2, 4)"
+training:
+  seeds: [42, 123, 2026]
+  model: "MLP 128-64, ReLU, dropout 0.2 after the first layer"
+  heads: ["CORN", "CORAL", "softmax"]
+  optimizer: "AdamW, lr 1e-3, weight decay 1e-4"
+  batch_size: 32
+  max_epochs: 100
+  lr_scheduler: "ReduceLROnPlateau, factor 0.5, patience 5"
+  early_stopping_patience: 10
+evaluation:
+  metrics: ["QWK", "MAE", "Macro-F1", "Weighted-F1", "Recall L5", "UPR"]
+  bootstrap: "paired block bootstrap, blocks of 4 weeks, 1000 resamples, seed 2026"
+  cloud_bins: [0.0, 0.2, 0.5, 0.8, 1.0]

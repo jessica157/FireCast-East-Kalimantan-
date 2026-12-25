@@ -1,0 +1,9 @@
+# Post-hoc extension (paper Section V-G, Table IX, Fig. 7).
+# Setting MODE = "ext" in the SWITCHES cell sets the four options below automatically.
+# Everything else is as in configs/paper.yaml.
+switches:
+  MODE: "ext"
+  SELECT_BY: "qwk"           # checkpoint with the highest validation QWK
+  TUNE_TAU: true             # CORN threshold chosen on validation (selected values 0.25-0.30)
+  FIRE_HISTORY: true         # + 11 fire-history inputs (weeks t, t-1, t-2, neighbours, cell mean, season, 4-week weather)
+  RUN_TAG: "ext"             # predictions_ext/ folder
